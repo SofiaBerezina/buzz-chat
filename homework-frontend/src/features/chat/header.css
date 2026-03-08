@@ -4,9 +4,11 @@
   background: linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0));
   justify-content: space-between;
   align-items: center;
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 1000;
+  flex-shrink: 0;
+  width: 100%;
 }
 .chat__header div {
   display: flex;

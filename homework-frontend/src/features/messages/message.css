@@ -11,6 +11,7 @@
   position: relative;
   animation: slideIn 0.3s ease;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  width: fit-content;
 }
 .message.own {
   align-self: flex-end;

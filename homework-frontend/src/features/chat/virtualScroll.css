@@ -1,0 +1,33 @@
+.virtual-message-list {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.virtual-scroll-placeholder {
+    height: 150px;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.virtual-message-wrapper {
+    width: 100%;
+    padding: 4px 20px;
+    box-sizing: border-box;
+}
+
+.virtual-message-wrapper .message {
+    max-width: 70%;
+    margin-bottom: 0;
+}
+
+.virtual-message-wrapper .message.own {
+    margin-left: auto;
+}
+
+.virtual-message-wrapper .message.other {
+    margin-right: auto;
+}
+
+.virtual-message-list [data-virtuoso-scroller] {
+    overflow-y: visible !important;
+}
