@@ -8,7 +8,7 @@ const preloadedState = {
       const userData = localStorage.getItem('user');
       return userData ? JSON.parse(userData) : { user: null, token: null, loading: false, error: null };
     } catch {
-      return { user: null, token: null, loading: false, error: null };
+      return { user: null, token: null, loading: false, error: 'Failed to restore session' };
     }
   })(),
 };

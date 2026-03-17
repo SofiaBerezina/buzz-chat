@@ -1,7 +1,7 @@
-import type { PayloadAction } from '@reduxjs/toolkit';
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type { Message } from '../../services/api';
-import { api } from '../../services/api';
+import type { PayloadAction } from "@reduxjs/toolkit"
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
+import type { Message } from "../../services/api"
+import { api } from "../../services/api"
 
 interface MessagesState {
   messages: Message[];
@@ -15,20 +15,19 @@ const initialState: MessagesState = {
   error: null,
 };
 
+export const FETCH_MESSAGES = 'messages/fetchMessages';
+export const SEND_MESSAGE = 'messages/sendMessage';
+
 export const fetchMessages = createAsyncThunk(
-  'messages/fetchMessages',
-  async (token: string) => {
-    const response = await api.getMessages(token);
-    return response;
-  }
+  FETCH_MESSAGES,
+  async (token: string) => api.getMessages(token),
 );
 
 export const sendMessage = createAsyncThunk(
-  'messages/sendMessage',
+  SEND_MESSAGE,
   async ({ token, body }: { token: string; body: string }) => {
     await api.sendMessage(token, body);
-    const messages = await api.getMessages(token);
-    return messages;
+    return await api.getMessages(token)
   }
 );
 
